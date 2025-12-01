@@ -36,7 +36,7 @@ Re-prioritize data by moving the specified `volume` from `bin` to `newBin` immed
 This repository is divided into a `model` module, which is meant to be re-used in different mission models, and a `demo`
 module, which demonstrates how a mission model can use the data model package.  The `demo` module has two of its own
 activities for changing the playback datarate and the maximum volume of the spacecraft.  These two resources are passed into the
-[Data](../model/src/main/java/gov/nasa/jpl/aerie_data/Data.java) class interface since they may be defined differently
+[Data](../model/src/main/java/gov/nasa/jpl/plandev_data/Data.java) class interface since they may be defined differently
 for different missions.
 
 ### SetPlaybackDataRate(rate)
@@ -93,4 +93,4 @@ causing data from `scBin1` to be deleted to make room for the higher priority bi
 activity reduces the storage capacity by 2 Gb, and since the storage was full at 10 Gb, it immediately deletes
 2 Gb of lower priority data in `scBin1`.
 
-![aerie screenshot](sample-plan.png)
+![plandev screenshot](sample-plan.png)

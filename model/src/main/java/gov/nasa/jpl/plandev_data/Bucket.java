@@ -1,26 +1,26 @@
-package gov.nasa.jpl.aerie_data;
+package gov.nasa.jpl.plandev_data;
 
-import gov.nasa.jpl.aerie.contrib.streamline.core.MutableResource;
-import gov.nasa.jpl.aerie.contrib.streamline.core.Resource;
-import gov.nasa.jpl.aerie.contrib.streamline.modeling.Registrar;
-import gov.nasa.jpl.aerie.contrib.streamline.modeling.polynomial.LinearBoundaryConsistencySolver;
-import gov.nasa.jpl.aerie.contrib.streamline.modeling.polynomial.Polynomial;
-import gov.nasa.jpl.aerie.merlin.protocol.types.Duration;
+import gov.nasa.jpl.plandev.contrib.streamline.core.MutableResource;
+import gov.nasa.jpl.plandev.contrib.streamline.core.Resource;
+import gov.nasa.jpl.plandev.contrib.streamline.modeling.Registrar;
+import gov.nasa.jpl.plandev.contrib.streamline.modeling.polynomial.LinearBoundaryConsistencySolver;
+import gov.nasa.jpl.plandev.contrib.streamline.modeling.polynomial.Polynomial;
+import gov.nasa.jpl.plandev.merlin.protocol.types.Duration;
 
 import java.util.List;
 
-import static gov.nasa.jpl.aerie.contrib.streamline.core.Resources.*;
-import static gov.nasa.jpl.aerie.contrib.streamline.modeling.polynomial.PolynomialEffects.*;
-import static gov.nasa.jpl.aerie.merlin.framework.ModelActions.delay;
-import static gov.nasa.jpl.aerie.contrib.streamline.core.Reactions.wheneverDynamicsChange;
-import static gov.nasa.jpl.aerie.contrib.streamline.core.monads.ResourceMonad.map;
-import static gov.nasa.jpl.aerie.contrib.streamline.modeling.discrete.DiscreteResources.choose;
-import static gov.nasa.jpl.aerie.contrib.streamline.modeling.polynomial.LinearBoundaryConsistencySolver.Comparison.GreaterThanOrEquals;
-import static gov.nasa.jpl.aerie.contrib.streamline.modeling.polynomial.LinearBoundaryConsistencySolver.Comparison.LessThanOrEquals;
-import static gov.nasa.jpl.aerie.contrib.streamline.modeling.polynomial.LinearBoundaryConsistencySolver.LinearExpression.lx;
-import static gov.nasa.jpl.aerie.contrib.streamline.modeling.polynomial.Polynomial.polynomial;
-import static gov.nasa.jpl.aerie.contrib.streamline.modeling.polynomial.PolynomialResources.*;
-import static gov.nasa.jpl.aerie_data.Data.rateSolver;
+import static gov.nasa.jpl.plandev.contrib.streamline.core.Resources.*;
+import static gov.nasa.jpl.plandev.contrib.streamline.modeling.polynomial.PolynomialEffects.*;
+import static gov.nasa.jpl.plandev.merlin.framework.ModelActions.delay;
+import static gov.nasa.jpl.plandev.contrib.streamline.core.Reactions.wheneverDynamicsChange;
+import static gov.nasa.jpl.plandev.contrib.streamline.core.monads.ResourceMonad.map;
+import static gov.nasa.jpl.plandev.contrib.streamline.modeling.discrete.DiscreteResources.choose;
+import static gov.nasa.jpl.plandev.contrib.streamline.modeling.polynomial.LinearBoundaryConsistencySolver.Comparison.GreaterThanOrEquals;
+import static gov.nasa.jpl.plandev.contrib.streamline.modeling.polynomial.LinearBoundaryConsistencySolver.Comparison.LessThanOrEquals;
+import static gov.nasa.jpl.plandev.contrib.streamline.modeling.polynomial.LinearBoundaryConsistencySolver.LinearExpression.lx;
+import static gov.nasa.jpl.plandev.contrib.streamline.modeling.polynomial.Polynomial.polynomial;
+import static gov.nasa.jpl.plandev.contrib.streamline.modeling.polynomial.PolynomialResources.*;
+import static gov.nasa.jpl.plandev_data.Data.rateSolver;
 
 /**
  * A container or category representing volume and constant & linear changes in the volume of something (e.g., data).
@@ -133,7 +133,7 @@ public class Bucket {
 
     // The code below uses a built-in arc-consistency solver (LinearBoundaryConsistencySolver) and forward()
     // in order to handle cyclic dependencies among parent and child Buckets.
-    // This is based on DataModel.java in the contrib module of Aerie.
+    // This is based on DataModel.java in the contrib module of PlanDev.
     LinearBoundaryConsistencySolver.LinearExpression sumExpr = null;
     for (int i = 0; i < this.children.size(); ++i) {  // TODO -- what if a child has children?
       Bucket child = this.children.get(i);

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is an Aerie mission model for spacecraft data management. It provides a reusable, multi-mission data management model for the [NASA AMMOS Aerie framework](https://github.com/NASA-AMMOS/aerie). The model simulates data storage, playback, prioritization, and deletion for spacecraft operations planning.
+This is a PlanDev mission model for spacecraft data management. It provides a reusable, multi-mission data management model for the [NASA AMMOS PlanDev framework](https://github.com/NASA-AMMOS/plandev). The model simulates data storage, playback, prioritization, and deletion for spacecraft operations planning.
 
 ## Build Commands
 
@@ -15,32 +15,32 @@ This is an Aerie mission model for spacecraft data management. It provides a reu
 # Run tests
 ./gradlew test
 
-# Start local Aerie instance (requires Docker Desktop running)
+# Start local PlanDev instance (requires Docker Desktop running)
 docker compose up -d
 
-# Stop Aerie
+# Stop PlanDev
 docker compose down
 ```
 
 ## Project Structure
 
 - **model/** - Core reusable data model library
-  - `gov.nasa.jpl.aerie_data.Bucket` - Generic container for data volumes with prioritization
-  - `gov.nasa.jpl.aerie_data.Data` - Main data management class
-  - `gov.nasa.jpl.aerie_data.activities/` - Activity definitions (ChangeDataGenerationRate, GenerateData, PlaybackData, DeleteData, ReprioritizeData)
+  - `gov.nasa.jpl.plandev_data.Bucket` - Generic container for data volumes with prioritization
+  - `gov.nasa.jpl.plandev_data.Data` - Main data management class
+  - `gov.nasa.jpl.plandev_data.activities/` - Activity definitions (ChangeDataGenerationRate, GenerateData, PlaybackData, DeleteData, ReprioritizeData)
 - **demo/** - Example mission model demonstrating integration
   - `demosystem.Mission` - Top-level mission class
   - `demosystem.Configuration` - Mission configuration
   - `demosystem.activities/` - Demo-specific activities (SetPlaybackDataRate, SetMaxVolume)
 - **docs/** - Model behavior documentation
 - **demo.jar** - Pre-built demo model for quick testing
-- **sample-plan.json** - Sample plan for testing with aerie-cli
-- **DataModelBasicView.json** - Pre-built Aerie timeline view
+- **sample-plan.json** - Sample plan for testing with plandev-cli
+- **DataModelBasicView.json** - Pre-built PlanDev timeline view
 
 ## Key Architecture
 
 ### Activity Pattern
-Activities use Aerie annotations:
+Activities use PlanDev annotations:
 - `@ActivityType` - Declares an activity class
 - `@Export.Parameter` - Declares activity parameters
 - `@Export.WithDefaults` - Marks the default constructor
@@ -54,18 +54,18 @@ Resources are declared using Merlin framework primitives:
 Mission models integrate the data model by:
 1. Creating a `Data` instance in the Mission class
 2. Passing discrete resources for datarate and max volume
-3. Registering activities from `gov.nasa.jpl.aerie_data.activities`
+3. Registering activities from `gov.nasa.jpl.plandev_data.activities`
 
 ## Dependencies
 
 - Java 21 (OpenJDK Temurin recommended)
-- Aerie framework version 2.7.0
+- PlanDev framework version 2.7.0
 - Requires `GITHUB_USER` and `GITHUB_TOKEN` environment variables for Maven package access
 
 ## Testing
 
 The project uses JUnit Jupiter with:
 - Google Truth assertions (`com.google.truth`)
-- Aerie's `merlin-framework-junit` for simulation testing
+- PlanDev's `merlin-framework-junit` for simulation testing
 
 Run tests with: `./gradlew test`
