@@ -1,9 +1,9 @@
-package gov.nasa.jpl.aerie_data.mappers;
+package gov.nasa.jpl.plandev_data.mappers;
 
-import gov.nasa.jpl.aerie.merlin.framework.Result;
-import gov.nasa.jpl.aerie.merlin.framework.ValueMapper;
-import gov.nasa.jpl.aerie.merlin.protocol.types.SerializedValue;
-import gov.nasa.jpl.aerie.merlin.protocol.types.ValueSchema;
+import gov.nasa.jpl.plandev.merlin.framework.Result;
+import gov.nasa.jpl.plandev.merlin.framework.ValueMapper;
+import gov.nasa.jpl.plandev.merlin.protocol.types.SerializedValue;
+import gov.nasa.jpl.plandev.merlin.protocol.types.ValueSchema;
 
 import java.time.Instant;
 import java.util.Map;

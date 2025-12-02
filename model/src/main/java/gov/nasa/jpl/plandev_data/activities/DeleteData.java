@@ -1,11 +1,11 @@
-package gov.nasa.jpl.aerie_data.activities;
+package gov.nasa.jpl.plandev_data.activities;
 
-import gov.nasa.jpl.aerie.merlin.framework.annotations.ActivityType;
-import gov.nasa.jpl.aerie.merlin.framework.annotations.Export;
-import gov.nasa.jpl.aerie_data.Data;
-import gov.nasa.jpl.aerie_data.DataMissionModel;
+import gov.nasa.jpl.plandev.merlin.framework.annotations.ActivityType;
+import gov.nasa.jpl.plandev.merlin.framework.annotations.Export;
+import gov.nasa.jpl.plandev_data.Data;
+import gov.nasa.jpl.plandev_data.DataMissionModel;
 
-import static gov.nasa.jpl.aerie.contrib.streamline.core.Resources.*;
+import static gov.nasa.jpl.plandev.contrib.streamline.core.Resources.*;
 import static java.lang.Math.max;
 
 @ActivityType("DeleteData")

@@ -2,10 +2,10 @@
 @MissionModel.WithMappers(BasicValueMappers.class)
 
 
-package gov.nasa.jpl.aerie_data;
+package gov.nasa.jpl.plandev_data;
 
-import gov.nasa.jpl.aerie.contrib.serialization.rulesets.BasicValueMappers;
-import gov.nasa.jpl.aerie.merlin.framework.annotations.MissionModel;
-import gov.nasa.jpl.aerie_data.activities.*;
+import gov.nasa.jpl.plandev.contrib.serialization.rulesets.BasicValueMappers;
+import gov.nasa.jpl.plandev.merlin.framework.annotations.MissionModel;
+import gov.nasa.jpl.plandev_data.activities.*;
 
-import gov.nasa.jpl.aerie_data.mappers.CommonValueMappers;
+import gov.nasa.jpl.plandev_data.mappers.CommonValueMappers;

@@ -1,16 +1,16 @@
-# aerie-simple-model-data
-A reusable multi-mission model of data management for Aerie
+# plandev-simple-model-data
+A reusable multi-mission model of data management for PlanDev
 
-This repository provides a simple, configurable spacecraft data management model for use within the [Aerie framework](https://github.com/NASA-AMMOS/aerie). The data model includes basic components to represent a data storage device and categories of data, which can be optionally storage limited and represent types of data, folders, partitions, etc.
+This repository provides a simple, configurable spacecraft data management model for use within the [PlanDev framework](https://github.com/NASA-AMMOS/plandev). The data model includes basic components to represent a data storage device and categories of data, which can be optionally storage limited and represent types of data, folders, partitions, etc.
 See the [model behavior documentation](docs/ModelBehaviorDescription.md) for a description of activities affecting data
 volumes and details of how data volumes are calculated in the presence of limits and priorities.
 For example, if the total storage limit is reached, lower priority data will be deleted as higher priority data is collected.
 
 ## Quick Start
 
-Interested in giving the data model a quick spin? We've pre-built a very simple example spacecraft model, demosystem, that uses the data model. This model has a few activities in it that add and transfer data. To try out this model, simply load [demo.jar](demo.jar) into Aerie. If you have never used Aerie before and need some help getting it deployed and uploading a model, start [here](https://nasa-ammos.github.io/aerie-docs/introduction/#fast-track).
+Interested in giving the data model a quick spin? We've pre-built a very simple example spacecraft model, demosystem, that uses the data model. This model has a few activities in it that add and transfer data. To try out this model, simply load [demo.jar](demo.jar) into PlanDev. If you have never used PlanDev before and need some help getting it deployed and uploading a model, start [here](https://nasa-ammos.github.io/plandev-docs/introduction/#fast-track).
 
-Once you have loaded [demo.jar](demo.jar) into Aerie, make a plan with a time range of your choosing (a plan length of a day should be reasonable). Once you have created a plan, add a couple of activities to it and hit the simulate button. Once the simulation completes you should see a green check appear next to the Simulation icon, and viola, you have successfully run the data model!
+Once you have loaded [demo.jar](demo.jar) into PlanDev, make a plan with a time range of your choosing (a plan length of a day should be reasonable). Once you have created a plan, add a couple of activities to it and hit the simulate button. Once the simulation completes you should see a green check appear next to the Simulation icon, and viola, you have successfully run the data model!
 
 Alternatively, you can follow instructions for [loading a sample plan](#loading-a-sample-plan).
 
@@ -41,10 +41,10 @@ The following instructions assume that you are using MacOS, but the instructions
 - Navigate to a directory on your local machine where you want to keep this repo and clone the repo using the following command:
 
   ```sh
-  git clone https://github.jpl.nasa.gov/MPS/aerie-data-model.git
+  git clone https://github.jpl.nasa.gov/MPS/plandev-data-model.git
   ```
 
-- Set `GITHUB_USER` and `GITHUB_TOKEN` environment variables to your credentials inside this directory (first you need to create a [personal access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-personal-access-token-classic) in your GitHub account) so you can download the Aerie Maven packages from the [GitHub Maven package registry](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-apache-maven-registry). For example with Zsh you can update your `.zshrc` to set the variables with:
+- Set `GITHUB_USER` and `GITHUB_TOKEN` environment variables to your credentials inside this directory (first you need to create a [personal access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-personal-access-token-classic) in your GitHub account) so you can download the PlanDev Maven packages from the [GitHub Maven package registry](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-apache-maven-registry). For example with Zsh you can update your `.zshrc` to set the variables with:
 
   ```sh
   export GITHUB_USER="your github user"
@@ -59,13 +59,13 @@ To build the mission model JAR file in the `demo/build/libs` sub-directory of th
 ./gradlew build --refresh-dependencies
 ```
 
-You can deploy Aerie on your local machine by first opening Docker Desktop, and then you can start the Aerie services using the following command in the directory of the repository:
+You can deploy PlanDev on your local machine by first opening Docker Desktop, and then you can start the PlanDev services using the following command in the directory of the repository:
 
 ```sh
 docker compose up -d
 ```
 
-You can then upload the JAR to Aerie using either the [UI](http://localhost/) or API.
+You can then upload the JAR to PlanDev using either the [UI](http://localhost/) or API.
 
 ## Testing
 
@@ -77,13 +77,13 @@ To run unit tests under [./src/test](./src/test), you can enter:
 
 ## Loading a Sample Plan
 
-You can use a command line tool for aerie to upload a sample plan.  Follow the instructions at
-https://github.com/NASA-AMMOS/aerie-cli to install and try out aerie-cli.  Before uploading a plan,
+You can use a command line tool for plandev to upload a sample plan.  Follow the instructions at
+https://github.com/NASA-AMMOS/plandev-cli to install and try out plandev-cli.  Before uploading a plan,
 get the model id of the mission model jar that you uploaded.  Then upload the included
 [sample-plan.json](sample-plan.json), issue the following command replacing "1" with the
 mission model id you found:
 ```sh
-aerie-cli plans upload -i sample-plan.json -m 1 --time-tag
+plandev-cli plans upload -i sample-plan.json -m 1 --time-tag
 ```
 The `--time-tag` option adds a timestamp to the plan name so that multiple uploads don't try to reuse the same name,
 which causes and error.
@@ -92,4 +92,4 @@ You can then simulate and view with the [basic data model view](DataModelBasicVi
 already uploaded it as described in the [Quick Start](#quick-start) section above.  And you should then see the
 simulation results below:
 
-![aerie screenshot](docs/sample-plan.png)
+![plandev screenshot](docs/sample-plan.png)

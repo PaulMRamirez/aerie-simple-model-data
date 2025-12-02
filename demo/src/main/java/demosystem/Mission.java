@@ -1,18 +1,18 @@
 package demosystem;
 
-import gov.nasa.jpl.aerie.contrib.streamline.core.MutableResource;
-import gov.nasa.jpl.aerie.contrib.streamline.modeling.Registrar;
-import gov.nasa.jpl.aerie.contrib.streamline.modeling.discrete.Discrete;
-import gov.nasa.jpl.aerie_data.Data;
-import gov.nasa.jpl.aerie_data.DataMissionModel;
+import gov.nasa.jpl.plandev.contrib.streamline.core.MutableResource;
+import gov.nasa.jpl.plandev.contrib.streamline.modeling.Registrar;
+import gov.nasa.jpl.plandev.contrib.streamline.modeling.discrete.Discrete;
+import gov.nasa.jpl.plandev_data.Data;
+import gov.nasa.jpl.plandev_data.DataMissionModel;
 
 import java.util.Optional;
 
-import static gov.nasa.jpl.aerie.contrib.streamline.modeling.discrete.DiscreteResources.discreteResource;
-import static gov.nasa.jpl.aerie.contrib.streamline.modeling.polynomial.PolynomialResources.*;
+import static gov.nasa.jpl.plandev.contrib.streamline.modeling.discrete.DiscreteResources.discreteResource;
+import static gov.nasa.jpl.plandev.contrib.streamline.modeling.polynomial.PolynomialResources.*;
 
 /**
- * Mission is the Aerie mission model that is instantiated at the start of simulation.  This is where
+ * Mission is the PlanDev mission model that is instantiated at the start of simulation.  This is where
  * resources are created and registered to be included in the simulation results.
  * <p/>
  * The DataMissionModel interface enables activities to access the Data object with the bins and resources.
@@ -34,7 +34,7 @@ public class Mission implements DataMissionModel {
    */
   public Data data;
 
-  public Mission(gov.nasa.jpl.aerie.merlin.framework.Registrar registrar, Configuration config) {
+  public Mission(gov.nasa.jpl.plandev.merlin.framework.Registrar registrar, Configuration config) {
     Registrar newRegistrar = new Registrar(registrar, Registrar.ErrorBehavior.Throw);
 
     this.dataRate = discreteResource(config.initialDatarate()); // bps

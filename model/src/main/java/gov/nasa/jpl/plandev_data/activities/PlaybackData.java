@@ -1,20 +1,20 @@
-package gov.nasa.jpl.aerie_data.activities;
+package gov.nasa.jpl.plandev_data.activities;
 
-import gov.nasa.jpl.aerie.contrib.streamline.core.Resource;
-import gov.nasa.jpl.aerie.contrib.streamline.modeling.polynomial.Polynomial;
-import gov.nasa.jpl.aerie.merlin.framework.Condition;
-import gov.nasa.jpl.aerie.merlin.framework.annotations.ActivityType;
-import gov.nasa.jpl.aerie.merlin.framework.annotations.Export;
-import gov.nasa.jpl.aerie.merlin.protocol.types.Duration;
-import gov.nasa.jpl.aerie.merlin.protocol.types.RealDynamics;
-import gov.nasa.jpl.aerie_data.DataMissionModel;
+import gov.nasa.jpl.plandev.contrib.streamline.core.Resource;
+import gov.nasa.jpl.plandev.contrib.streamline.modeling.polynomial.Polynomial;
+import gov.nasa.jpl.plandev.merlin.framework.Condition;
+import gov.nasa.jpl.plandev.merlin.framework.annotations.ActivityType;
+import gov.nasa.jpl.plandev.merlin.framework.annotations.Export;
+import gov.nasa.jpl.plandev.merlin.protocol.types.Duration;
+import gov.nasa.jpl.plandev.merlin.protocol.types.RealDynamics;
+import gov.nasa.jpl.plandev_data.DataMissionModel;
 
 import java.util.Optional;
 
-import static gov.nasa.jpl.aerie.contrib.streamline.core.Resources.*;
-import static gov.nasa.jpl.aerie.contrib.streamline.core.MutableResource.set;
-import static gov.nasa.jpl.aerie.contrib.streamline.modeling.polynomial.PolynomialEffects.restore;
-import static gov.nasa.jpl.aerie.merlin.framework.ModelActions.waitUntil;
+import static gov.nasa.jpl.plandev.contrib.streamline.core.Resources.*;
+import static gov.nasa.jpl.plandev.contrib.streamline.core.MutableResource.set;
+import static gov.nasa.jpl.plandev.contrib.streamline.modeling.polynomial.PolynomialEffects.restore;
+import static gov.nasa.jpl.plandev.merlin.framework.ModelActions.waitUntil;
 
 @ActivityType("PlaybackData")
 public class PlaybackData {

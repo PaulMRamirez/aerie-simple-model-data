@@ -1,21 +1,21 @@
-package gov.nasa.jpl.aerie_data;
+package gov.nasa.jpl.plandev_data;
 
-import gov.nasa.jpl.aerie.contrib.streamline.core.MutableResource;
-import gov.nasa.jpl.aerie.contrib.streamline.core.Resource;
-import gov.nasa.jpl.aerie.contrib.streamline.modeling.Registrar;
-import gov.nasa.jpl.aerie.contrib.streamline.modeling.polynomial.LinearBoundaryConsistencySolver;
-import gov.nasa.jpl.aerie.contrib.streamline.modeling.polynomial.Polynomial;
-import gov.nasa.jpl.aerie.contrib.streamline.modeling.polynomial.PolynomialResources;
+import gov.nasa.jpl.plandev.contrib.streamline.core.MutableResource;
+import gov.nasa.jpl.plandev.contrib.streamline.core.Resource;
+import gov.nasa.jpl.plandev.contrib.streamline.modeling.Registrar;
+import gov.nasa.jpl.plandev.contrib.streamline.modeling.polynomial.LinearBoundaryConsistencySolver;
+import gov.nasa.jpl.plandev.contrib.streamline.modeling.polynomial.Polynomial;
+import gov.nasa.jpl.plandev.contrib.streamline.modeling.polynomial.PolynomialResources;
 
 import java.util.*;
 
-import static gov.nasa.jpl.aerie.contrib.streamline.core.MutableResource.set;
-import static gov.nasa.jpl.aerie.contrib.streamline.core.Reactions.wheneverDynamicsChange;
-import static gov.nasa.jpl.aerie.contrib.streamline.core.Resources.*;
-import static gov.nasa.jpl.aerie.contrib.streamline.modeling.discrete.DiscreteResources.*;
-import static gov.nasa.jpl.aerie.contrib.streamline.modeling.polynomial.PolynomialResources.*;
-import static gov.nasa.jpl.aerie.contrib.streamline.modeling.polynomial.PolynomialResources.min;
-import static gov.nasa.jpl.aerie.merlin.framework.ModelActions.spawn;
+import static gov.nasa.jpl.plandev.contrib.streamline.core.MutableResource.set;
+import static gov.nasa.jpl.plandev.contrib.streamline.core.Reactions.wheneverDynamicsChange;
+import static gov.nasa.jpl.plandev.contrib.streamline.core.Resources.*;
+import static gov.nasa.jpl.plandev.contrib.streamline.modeling.discrete.DiscreteResources.*;
+import static gov.nasa.jpl.plandev.contrib.streamline.modeling.polynomial.PolynomialResources.*;
+import static gov.nasa.jpl.plandev.contrib.streamline.modeling.polynomial.PolynomialResources.min;
+import static gov.nasa.jpl.plandev.merlin.framework.ModelActions.spawn;
 
 
 /**
@@ -46,13 +46,13 @@ public class Data {
   public Resource<Polynomial> dataRate;  // bps
 
   /**
-   * When a {@link gov.nasa.jpl.aerie_data.activities.PlaybackData} activity has a volume goal, this resource tracks
+   * When a {@link gov.nasa.jpl.plandev_data.activities.PlaybackData} activity has a volume goal, this resource tracks
    * how much volume is left before the goal has been met.
    */
   public MutableResource<Polynomial> volumeRequestedToDownlink = polynomialResource(0.0);
 
   /**
-   * When a {@link gov.nasa.jpl.aerie_data.activities.PlaybackData} activity has a duration goal, this resource tracks
+   * When a {@link gov.nasa.jpl.plandev_data.activities.PlaybackData} activity has a duration goal, this resource tracks
    * how much time is left before the goal has been met.
    */
   public MutableResource<Polynomial> durationRequestedToDownlink = polynomialResource(0.0);
@@ -141,7 +141,7 @@ public class Data {
   }
 
   /**
-   * Register bin and other resources with Aerie to record them in the simulation results and see them in the UI.
+   * Register bin and other resources with PlanDev to record them in the simulation results and see them in the UI.
    * @param registrar the built-in Registrar object used to register resources
    */
   public void registerStates(Registrar registrar) {

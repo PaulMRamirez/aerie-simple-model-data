@@ -1,4 +1,4 @@
-package gov.nasa.jpl.aerie_data;
+package gov.nasa.jpl.plandev_data;
 
 /**
  * Interface into the model for activities to get data objects and resources

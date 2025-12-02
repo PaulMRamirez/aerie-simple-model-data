@@ -5,7 +5,7 @@ allprojects {
     mavenCentral()
     maven {
       name = "GitHubPackages"
-      url = "https://maven.pkg.github.com/nasa-ammos/aerie"
+      url = "https://maven.pkg.github.com/nasa-ammos/plandev"
       credentials {
         username = System.getenv('GITHUB_USER')
         password = System.getenv('GITHUB_TOKEN')
@@ -25,18 +25,18 @@ subprojects {
   }
 
   dependencies {
-    annotationProcessor 'gov.nasa.jpl.aerie:merlin-framework-processor:2.7.0'
-    implementation 'gov.nasa.jpl.aerie:contrib:2.7.0'
-    implementation 'gov.nasa.jpl.aerie:merlin-framework:2.7.0'
-    implementation 'gov.nasa.jpl.aerie:merlin-sdk:2.7.0'
-    compileOnly 'gov.nasa.jpl.aerie:merlin-driver:2.7.0'
-    implementation 'gov.nasa.jpl.aerie:parsing-utilities:2.7.0'
+    annotationProcessor 'gov.nasa.jpl.plandev:merlin-framework-processor:2.7.0'
+    implementation 'gov.nasa.jpl.plandev:contrib:2.7.0'
+    implementation 'gov.nasa.jpl.plandev:merlin-framework:2.7.0'
+    implementation 'gov.nasa.jpl.plandev:merlin-sdk:2.7.0'
+    compileOnly 'gov.nasa.jpl.plandev:merlin-driver:2.7.0'
+    implementation 'gov.nasa.jpl.plandev:parsing-utilities:2.7.0'
     implementation 'com.google.guava:guava:29.0-jre'
     implementation 'com.google.code.gson:gson:2.8.7'
     implementation 'com.google.mug:mug:5.3'
     implementation 'org.apache.commons:commons-csv:1.9.0'
     implementation 'org.apache.commons:commons-math3:3.6.1'
-    testImplementation 'gov.nasa.jpl.aerie:merlin-framework-junit:+'
+    testImplementation 'gov.nasa.jpl.plandev:merlin-framework-junit:+'
     testImplementation 'org.junit.jupiter:junit-jupiter:+'
     testImplementation 'com.google.truth:truth:1.0.1'
     testImplementation 'com.google.truth.extensions:truth-java8-extension:1.0.1'
